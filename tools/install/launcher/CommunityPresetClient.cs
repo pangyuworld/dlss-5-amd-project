@@ -19,6 +19,7 @@ namespace OptScalerNR.Launcher
         [DataMember(Name = "createdAt", IsRequired = true)] public string CreatedAt { get; set; }
         [DataMember(Name = "hardware")] public CommunityPresetHardware Hardware { get; set; }
         [DataMember(Name = "tags")] public string[] Tags { get; set; }
+        [DataMember(Name = "launcherVersion")] public string LauncherVersion { get; set; }
         [DataMember(Name = "useCount")] public int UseCount { get; set; }
     }
 
@@ -72,6 +73,7 @@ namespace OptScalerNR.Launcher
             [DataMember(Name = "code")] public string Code { get; set; }
             [DataMember(Name = "hardware", EmitDefaultValue = false)] public CommunityPresetHardware Hardware { get; set; }
             [DataMember(Name = "tags", EmitDefaultValue = false)] public string[] Tags { get; set; }
+            [DataMember(Name = "launcherVersion", EmitDefaultValue = false)] public string LauncherVersion { get; set; }
         }
 
         [DataContract]
@@ -117,9 +119,11 @@ namespace OptScalerNR.Launcher
         }
 
         public async Task<CommunityPreset> PublishAsync(string game, string gameName, string code,
-            CommunityPresetHardware hardware, string[] tags, CancellationToken cancellationToken)
+            CommunityPresetHardware hardware, string[] tags, string launcherVersion, CancellationToken cancellationToken)
         {
-            var submission = new PresetSubmission { Game = game, GameName = gameName, Code = code, Hardware = hardware, Tags = tags };
+            var submission = new PresetSubmission {
+                Game = game, GameName = gameName, Code = code, Hardware = hardware, Tags = tags, LauncherVersion = launcherVersion
+            };
             var body = Utf8.GetBytes(JsonUtil.Write(submission));
             var result = await SendAsync<PresetResult>(_resourceUri, body, cancellationToken).ConfigureAwait(false);
             ValidatePreset(result.Preset);

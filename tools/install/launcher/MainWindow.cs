@@ -116,6 +116,7 @@ namespace OptScalerNR.Launcher
         bool _applyingLanguage;
         bool _saveInitialLanguage;
         string _productVersion = "";
+        readonly string _runningLauncherVersion;
         string _recentGameId;
         string _eventStage;
         bool _isScanOnStartup = true;
@@ -183,13 +184,16 @@ namespace OptScalerNR.Launcher
             var settingsIcon = window.FindName("SettingsBrandIcon") as Image;
             if (settingsIcon != null)
                 settingsIcon.Source = brandIcon;
-            var infoAttrs = System.Reflection.Assembly.GetExecutingAssembly().GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false);
+            var launcherAssembly = typeof(MainController).Assembly;
+            _runningLauncherVersion = launcherAssembly.GetName().Version.ToString();
+            var infoAttrs = launcherAssembly.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false);
             if (infoAttrs != null && infoAttrs.Length > 0)
             {
                 var iv = ((System.Reflection.AssemblyInformationalVersionAttribute)infoAttrs[0]).InformationalVersion;
                 if (!string.IsNullOrEmpty(iv))
                 {
-                    var trimmedVer = iv.TrimStart('v', 'V');
+                    var trimmedVer = iv.Trim().TrimStart('v', 'V');
+                    if (!string.IsNullOrEmpty(trimmedVer)) _runningLauncherVersion = trimmedVer;
                     _productVersion = " " + trimmedVer;
                     var versionTag = window.FindName("VersionTag") as TextBlock;
                     if (versionTag != null) versionTag.Text = trimmedVer;

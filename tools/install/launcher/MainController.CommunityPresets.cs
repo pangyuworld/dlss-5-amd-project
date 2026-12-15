@@ -206,7 +206,7 @@ namespace OptScalerNR.Launcher
                             return;
                         }
                         status.Text = L("正在发布…", "Publishing…");
-                        published = await client.PublishAsync(gameTag, gameName, code, hardware, tags, token);
+                        published = await client.PublishAsync(gameTag, gameName, code, hardware, tags, _runningLauncherVersion, token);
                     }
                     catch (OperationCanceledException) { }
                     catch (Exception)
@@ -289,12 +289,13 @@ namespace OptScalerNR.Launcher
                 TextWrapping = TextWrapping.Wrap
             });
             var notice = CommunityDetailText(
-                L("会公开当前画风参数和下列硬件摘要。", "Your current visual settings and this hardware summary will be public."),
+                L("会公开当前画风参数、启动器版本和下列硬件摘要。", "Your visual settings, launcher version, and this hardware summary will be public."),
                 new Thickness(0, 6, 0, 5));
             notice.TextWrapping = TextWrapping.Wrap;
             panel.Children.Add(notice);
             panel.Children.Add(new TextBlock {
-                Text = CommunityHardwareSummary(hardware, true), TextWrapping = TextWrapping.Wrap,
+                Text = "RedOtter " + _runningLauncherVersion + "\n" + CommunityHardwareSummary(hardware, true),
+                TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 0, 0, 16)
             });
 
@@ -369,12 +370,16 @@ namespace OptScalerNR.Launcher
             summary.ToolTip = hardware;
             stack.Children.Add(summary);
 
-            var meta = (item.Tags ?? new string[0]).Select(CommunityTagLabel).Where(label => label != null).ToList();
+            var meta = new List<string>();
+            if (!string.IsNullOrWhiteSpace(item.LauncherVersion)) meta.Add("RedOtter " + item.LauncherVersion);
+            meta.AddRange((item.Tags ?? new string[0]).Select(CommunityTagLabel).Where(label => label != null));
             DateTimeOffset published;
             if (DateTimeOffset.TryParse(item.CreatedAt, CultureInfo.InvariantCulture, DateTimeStyles.None, out published))
                 meta.Add(published.ToLocalTime().ToString("g", CultureInfo.CurrentCulture));
             meta.Add(L("非默认参数 ", "Non-default settings ") + MochizukiShareCode.NonDefaultCount(decoded).ToString(CultureInfo.CurrentCulture));
-            stack.Children.Add(CommunityDetailText(string.Join("  ·  ", meta.ToArray()), new Thickness(0, 3, 0, 0)));
+            var details = CommunityDetailText(string.Join("  ·  ", meta.ToArray()), new Thickness(0, 3, 0, 0));
+            details.ToolTip = details.Text;
+            stack.Children.Add(details);
             return new CommunityPresetListItem {
                 Preset = item, UseCountText = count, Content = stack,
                 HorizontalContentAlignment = HorizontalAlignment.Stretch
