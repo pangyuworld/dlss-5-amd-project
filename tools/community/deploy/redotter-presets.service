@@ -1,0 +1,17 @@
+[Unit]
+Description=RedOtter community preset API
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=redotter-presets
+StateDirectoryMode=0700
+UMask=0077
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+ExecStart=/usr/bin/python3 -B /opt/redotter-presets/server.py --host 127.0.0.1 --port 18766 --db /var/lib/redotter-presets/presets.sqlite3
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

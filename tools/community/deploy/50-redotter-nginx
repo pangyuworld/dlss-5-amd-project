@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+if [ "${RENEWED_LINEAGE:-}" = /etc/letsencrypt/live/redotter-klang-top ]; then
+    /usr/sbin/nginx -t -q
+    /usr/bin/systemctl reload nginx
+fi

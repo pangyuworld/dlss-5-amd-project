@@ -763,6 +763,7 @@ namespace OptScalerNR.Launcher
                 if (_scanOnStartup != null) _scanOnStartup.Content = isZh ? "启动时自动扫描游戏库" : "Scan game library on startup";
 
                 SetLabel("LocalGamesHeading", "游戏库", "Library");
+                SetLabel("CommunityPresetsButton", "参数分享", "Shared Presets");
                 SetLabel("ProxyHeading", "注入代理", "Injection proxy");
                 SetLabel("BackendsHeading", "画质插件", "Quality plugins");
                 SetLabel("MochiCheck", "mochizuki " + CurrentBundledVersion("dlssnr"), "mochizuki " + CurrentBundledVersion("dlssnr"));
