@@ -3,7 +3,7 @@
   "inboxRepo": "pangyuworld/redotter-community-inbox-test",
   "inboxBranch": "main",
   "inboxSubmissionsDir": "submissions",
-  "relayEndpoint": "",
+  "relayEndpoint": "https://1544986233-67878k1fy3.ap-hongkong.tencentscf.com",
   "healthPath": "/health",
   "mirrorIndexUrl": "",
   "maxConsecutiveFailures": 3,

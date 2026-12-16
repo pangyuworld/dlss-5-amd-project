@@ -82,7 +82,7 @@ jobs:
           from pathlib import Path
 
           sys.path.insert(0, "tools/community")
-          from sync_community_presets import load_allowed_tags, load_inbox_candidates
+          from sync_community_presets import load_allowed_tags, load_inbox_candidates, validate_https_endpoint
 
           def load(path):
               return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -92,7 +92,11 @@ jobs:
           assert manifest["enabled"]
           assert manifest["indexUrls"] == [config["canonicalIndexUrl"]]
           assert manifest["tagsUrl"] == config["canonicalTagsUrl"]
-          assert manifest["relayEndpoint"] == ""
+          status = manifest["relayStatus"]
+          assert status in {"disabled", "degraded", "healthy"}
+          expected_relay = validate_https_endpoint(config["relayEndpoint"], allow_empty=False) if status == "healthy" else ""
+          assert manifest["relayEndpoint"] == expected_relay
+          print(f"Published relay status: {status}.")
           index = load("assets/community/presets.json")
           tags, max_tags = load_allowed_tags(load("assets/community/tags.json"))
           candidates = load_inbox_candidates(

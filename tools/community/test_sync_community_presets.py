@@ -144,14 +144,18 @@ class CommunityPresetsSyncTests(unittest.TestCase):
         self.assertEqual(merged3["presets"], [])
 
     def test_relay_circuit_breaker_trips_and_recovers(self) -> None:
-        manifest = {"communityPresets": {"enabled": True}}
+        manifest = {"communityPresets": {"enabled": True, "relayEndpoint": "", "relayStatus": "disabled"}}
         relay_cfg = {
             "relayEndpoint": "https://relay.example.com",
             "mirrorIndexUrl": "https://relay.example.com/presets.json",
             "maxConsecutiveFailures": 2,
             "consecutiveFailures": 0,
         }
+        scp.update_relay_circuit_breaker(manifest, relay_cfg, False)
+        self.assertEqual(manifest["communityPresets"]["relayEndpoint"], "")
+        self.assertEqual(manifest["communityPresets"]["relayStatus"], "disabled")
         scp.update_relay_circuit_breaker(manifest, relay_cfg, True)
+        self.assertEqual(manifest["communityPresets"]["relayEndpoint"], relay_cfg["relayEndpoint"])
         self.assertEqual(manifest["communityPresets"]["relayStatus"], "healthy")
         scp.update_relay_circuit_breaker(manifest, relay_cfg, False)
         self.assertEqual(manifest["communityPresets"]["relayStatus"], "healthy")
