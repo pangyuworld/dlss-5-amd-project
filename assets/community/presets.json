@@ -1,6 +1,33 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T00:00:00Z",
-  "nextId": 1,
-  "presets": []
+  "generated": "2026-12-16T13:36:04Z",
+  "nextId": 2,
+  "presets": [
+    {
+      "id": "1",
+      "kind": "dlssnr-mz5",
+      "exe": "TestGame",
+      "game": "TestGame",
+      "gameName": "RedOtter fork integration fixture",
+      "code": "MZ5:1|TestGame||RwlSZW5vRFgJTlJJbnRlbnNpdHkJMC44NQ==;B50C",
+      "createdAt": "2026-12-16T00:00:00Z",
+      "hardware": {
+        "cpu": "",
+        "gpu": "",
+        "memoryGb": 0
+      },
+      "tags": [
+        "quality",
+        "other"
+      ],
+      "launcherVersion": "2.3.3",
+      "versions": {
+        "launcher": "2.3.3",
+        "dlssnr": "0.1.1sp5"
+      },
+      "useCount": 0,
+      "source": "inbox",
+      "relayId": "fork-integration-fixture"
+    }
+  ]
 }
