@@ -1,0 +1,124 @@
+name: Sync community presets (fork integration)
+
+on:
+  push:
+    branches: [codex/community-presets-integration]
+
+concurrency:
+  group: community-presets-fork-integration
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'pangyuworld/dlss-5-amd-project'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v6
+        with:
+          ref: codex/community-presets-integration
+
+      - name: Check private inbox credentials
+        id: credentials
+        env:
+          INBOX_TOKEN: ${{ secrets.COMMUNITY_INBOX_READ_TOKEN }}
+        run: |
+          if [[ -n "$INBOX_TOKEN" ]]; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'available=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout private test inbox
+        if: steps.credentials.outputs.available == 'true'
+        uses: actions/checkout@v6
+        with:
+          repository: pangyuworld/redotter-community-inbox-test
+          ref: main
+          path: _private_inbox
+          token: ${{ secrets.COMMUNITY_INBOX_READ_TOKEN }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Run upstream sync tests
+        run: python3 -B -m unittest discover -s tools/community -p 'test_*.py' -v
+
+      - name: Sync and verify the public test index
+        env:
+          LIVE_INBOX: ${{ steps.credentials.outputs.available }}
+        run: |
+          set -euo pipefail
+          if [[ "$LIVE_INBOX" == 'true' ]]; then
+            mode='Private test inbox'
+            inbox='_private_inbox'
+            python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("assets/community/presets.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          data["presets"] = [row for row in data["presets"] if row.get("relayId") != "fork-integration-fixture"]
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          else
+            mode='Synthetic fixture (private test inbox not connected)'
+            inbox='tools/community/fixtures/fork-inbox'
+          fi
+
+          python3 -B tools/community/sync_community_presets.py --inbox-dir "$inbox"
+          SYNC_INBOX="$inbox" python3 -B - <<'PY'
+          import json
+          import sys
+          from os import environ
+          from pathlib import Path
+
+          sys.path.insert(0, "tools/community")
+          from sync_community_presets import load_allowed_tags, load_inbox_candidates
+
+          def load(path):
+              return json.loads(Path(path).read_text(encoding="utf-8"))
+
+          config = load("assets/community/relay-config.json")
+          manifest = load("assets/updates/manifest.json")["communityPresets"]
+          assert manifest["enabled"]
+          assert manifest["indexUrls"] == [config["canonicalIndexUrl"]]
+          assert manifest["tagsUrl"] == config["canonicalTagsUrl"]
+          assert manifest["relayEndpoint"] == ""
+          index = load("assets/community/presets.json")
+          tags, max_tags = load_allowed_tags(load("assets/community/tags.json"))
+          candidates = load_inbox_candidates(
+              Path(environ["SYNC_INBOX"]), config["inboxSubmissionsDir"], allowed_tags=tags, max_tags=max_tags
+          )
+          archived = {(row["exe"].lower(), row["code"]) for row in index["presets"]}
+          verified = archived & {(row["exe"].lower(), row["code"]) for row in candidates}
+          if not verified:
+              raise SystemExit("No valid records from the selected inbox are present in the published index.")
+          print(f"Verified {len(verified)} incoming records in the {len(index['presets'])}-record index.")
+          PY
+          {
+            echo '### Community preset sync'
+            echo "- Input: $mode"
+            echo '- Manifest and public preset index verified'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish manifest and index on the integration branch
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- assets/community/presets.json assets/community/relay-config.json assets/updates/manifest.json; then
+            echo 'The integration branch already has the latest outputs.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/community/presets.json assets/community/relay-config.json assets/updates/manifest.json
+          git commit -m 'chore(community): sync fork test preset index'
+          git push origin HEAD:refs/heads/codex/community-presets-integration

@@ -112,5 +112,16 @@
     "optiscaler": "v10.0.0-pre1_20261213_d5d0bb91",
     "rtxRemixMc": "0.1.1-amd.4",
     "redrt": "0.2.0"
+  },
+  "communityPresets": {
+    "schema": 1,
+    "enabled": true,
+    "indexUrls": [
+      "https://raw.githubusercontent.com/pangyuworld/dlss-5-amd-project/codex/community-presets-integration/assets/community/presets.json"
+    ],
+    "tagsUrl": "https://raw.githubusercontent.com/pangyuworld/dlss-5-amd-project/codex/community-presets-integration/assets/community/tags.json",
+    "relayEndpoint": "",
+    "relayStatus": "disabled",
+    "minLauncherVersion": "2.3.3"
   }
 }

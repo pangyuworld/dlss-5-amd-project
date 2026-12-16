@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "inboxRepo": "pangyuworld/redotter-community-inbox-test",
+  "inboxBranch": "main",
+  "inboxSubmissionsDir": "submissions",
+  "relayEndpoint": "",
+  "healthPath": "/health",
+  "mirrorIndexUrl": "",
+  "maxConsecutiveFailures": 3,
+  "consecutiveFailures": 0,
+  "maxNewPresetsPerSync": 50,
+  "canonicalIndexUrl": "https://raw.githubusercontent.com/pangyuworld/dlss-5-amd-project/codex/community-presets-integration/assets/community/presets.json",
+  "canonicalTagsUrl": "https://raw.githubusercontent.com/pangyuworld/dlss-5-amd-project/codex/community-presets-integration/assets/community/tags.json"
+}

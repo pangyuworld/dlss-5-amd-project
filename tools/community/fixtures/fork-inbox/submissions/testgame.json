@@ -1,0 +1,19 @@
+{
+  "kind": "dlssnr-mz5",
+  "exe": "TestGame",
+  "game": "TestGame",
+  "gameName": "RedOtter fork integration fixture",
+  "code": "MZ5:1|TestGame||RwlSZW5vRFgJTlJJbnRlbnNpdHkJMC44NQ==;B50C",
+  "createdAt": "2026-12-16T00:00:00Z",
+  "tags": [
+    "quality",
+    "other"
+  ],
+  "launcherVersion": "2.3.3",
+  "versions": {
+    "launcher": "2.3.3",
+    "dlssnr": "0.1.1sp5",
+    "cameraFilters": ""
+  },
+  "relayId": "fork-integration-fixture"
+}
