@@ -120,8 +120,8 @@
       "https://raw.githubusercontent.com/pangyuworld/dlss-5-amd-project/codex/community-presets-integration/assets/community/presets.json"
     ],
     "tagsUrl": "https://raw.githubusercontent.com/pangyuworld/dlss-5-amd-project/codex/community-presets-integration/assets/community/tags.json",
-    "relayEndpoint": "",
-    "relayStatus": "disabled",
+    "relayEndpoint": "https://1544986233-67878k1fy3.ap-hongkong.tencentscf.com",
+    "relayStatus": "healthy",
     "minLauncherVersion": "2.3.3"
   }
 }
