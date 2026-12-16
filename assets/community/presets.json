@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T14:14:21Z",
+  "generated": "2026-12-16T14:24:01Z",
   "nextId": 3,
   "presets": [
     {
@@ -27,7 +27,6 @@
         "dlssnr": "0.1.1sp5",
         "cameraFilters": "4.0.0"
       },
-      "useCount": 0,
       "source": "inbox",
       "relayId": "da32de60-a428-52ed-99cd-f38de821a7fd"
     },
@@ -53,7 +52,6 @@
         "launcher": "2.3.3",
         "dlssnr": "0.1.1sp5"
       },
-      "useCount": 0,
       "source": "inbox",
       "relayId": "fork-integration-fixture"
     }

@@ -125,16 +125,18 @@ class CommunityPresetsSyncTests(unittest.TestCase):
         )
         merged1 = scp.merge_presets({"schema": 1, "nextId": 1, "presets": []}, [c1, c2], {})
         self.assertEqual(len(merged1["presets"]), 2)
-        # External useCount from inbox is always ignored (forced to 0) to prevent spoofing
-        for p in merged1["presets"]:
-            self.assertEqual(p["useCount"], 0)
-        # Re-syncing preserves existing archived useCount and ignores inflated candidate useCount
+        self.assertNotIn("useCount", c1)
+        self.assertNotIn("useCount", c2)
+        for preset in merged1["presets"]:
+            self.assertNotIn("useCount", preset)
+
+        previous_ids = {preset["game"]: preset["id"] for preset in merged1["presets"]}
         merged1["presets"][0]["useCount"] = 5
-        target_game = merged1["presets"][0]["game"]
-        c1_spoof = dict(c1, useCount=999999)
-        merged2 = scp.merge_presets(merged1, [c1_spoof], {})
-        kept = [p for p in merged2["presets"] if p["game"] == target_game][0]
-        self.assertEqual(kept["useCount"], 5)
+        merged2 = scp.merge_presets(merged1, [c1], {})
+        self.assertEqual({preset["game"]: preset["id"] for preset in merged2["presets"]}, previous_ids)
+        self.assertEqual(merged2["nextId"], merged1["nextId"])
+        for preset in merged2["presets"]:
+            self.assertNotIn("useCount", preset)
 
         # Surge protection aborts when new presets exceed max_new_per_sync
         with self.assertRaises(scp.ValidationError):

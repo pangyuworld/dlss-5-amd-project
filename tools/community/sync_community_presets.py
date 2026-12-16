@@ -320,8 +320,6 @@ def normalize_candidate(
         "gpu": sanitize_text(hw_raw.get("gpu", ""), 240),
         "memoryGb": sanitize_memory_gb(hw_raw.get("memoryGb", 0)),
     }
-    # Never trust untrusted external useCount from inbox submissions (prevents ranking spoofing).
-    use_count = 0
 
     entry: dict[str, Any] = {
         "kind": kind,
@@ -334,7 +332,6 @@ def normalize_candidate(
         "tags": tags,
         "launcherVersion": launcher_version,
         "versions": versions,
-        "useCount": use_count,
         "source": source,
     }
     if "relayId" in raw and isinstance(raw["relayId"], str) and raw["relayId"]:
@@ -425,6 +422,7 @@ def merge_presets(
         if isinstance(item.get("relayId"), str) and item["relayId"] in blocked_relay_ids:
             continue
         record = dict(item)
+        record.pop("useCount", None)
         record.setdefault("kind", "dlssnr-mz5")
         record.setdefault("exe", normalize_game_tag(str(record.get("game", ""))))
         apply_game_alias(record, aliases_doc)
@@ -441,7 +439,6 @@ def merge_presets(
         key = (cand["exe"].lower(), h)
         existing = by_key.get(key)
         if existing is not None:
-            # Preserve archived useCount; never allow untrusted inbox entries to inflate it.
             if cand.get("tags") and not existing.get("tags"):
                 existing["tags"] = cand["tags"]
             if cand.get("versions"):
@@ -474,7 +471,6 @@ def merge_presets(
             "tags": cand["tags"],
             "launcherVersion": cand["launcherVersion"],
             "versions": cand["versions"],
-            "useCount": 0,
             "source": cand["source"],
         }
         if "relayId" in cand:
