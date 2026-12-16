@@ -1,8 +1,36 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T13:36:04Z",
-  "nextId": 2,
+  "generated": "2026-12-16T14:14:21Z",
+  "nextId": 3,
   "presets": [
+    {
+      "id": "2",
+      "kind": "dlssnr-mz5",
+      "exe": "PBZ",
+      "game": "PBZ",
+      "gameName": "steam",
+      "code": "MZ5:1|PBZ||RwlOZXR3b3JrCU1vZGVsCUNDX1NNQUxMX0ZQOF9PUFRJTUlaRUQKRwlOZXR3b3JrCU1vdGlvbiBXaXRob3V0IERlcHRoCTEKRwlOZXR3b3JrCVJlc2l6ZSBIaXN0b3J5CTAKRwlOZXR3b3JrCVN0eWxlIEdyYWRlCTEKRwlOZXR3b3JrCUhpc3RvcnkgUHJlY2lzaW9uCTE2CkcJQ0NfU0lMVkVSX0FBUkRXT0xEX09QVElNSVpFRAlMYXllcnMJMwpHCUNDX1NNQUxMX0ZQOF9PUFRJTUlaRUQJTGF5ZXJzCTMKRwlQcmVwcm9jZXNzCUVuYWJsZWQJMApHCVJlbm9EWAlFbmFibGVkCTEKRwlSZW5vRFgJTmV1cmFsVXBsaWZ0CTEKRwlSZW5vRFgJTlJTcGF0aWFsQ29tcHJlc3Npb24JMApHCUh1ZEZpeAlNb2RlCW9mZgpHCU5SQ29udHJvbAlMYXllcnMJMQpMCTEJRW5hYmxlZAkxCkwJMQlQcm9jZXNzaW5nCXdpbHNqbzIKTAkxCVBsYWNlbWVudAlwcmVzZW50CkwJMQlXb3JraW5nU2NhbGUJMC44NQpMCTEJTG9jYWxUb25lCTAuMzAKTAkxCVBhc3Nlc01vZGUJZmFzdApMCTEJRmFzdE1ldGhvZAkxCkwJMQlGYXN0RXh0cmFwb2xhdGlvbkhhbG9MaW1pdAl0cnVlCkwJMQlGYXN0RXh0cmFwb2xhdGlvblBhc3NlcwkyLjU1CkwJMQlBdXRvTWFzawkwCkwJMQlTa2luUHJvdGVjdGlvbgkxCkwJMQlTa2luRGV0YWlsCTAuNjkKTAkxCVNraW5Db2xvdXIJMC41MApMCTEJTG9jYWxTdHJ1Y3R1cmUJMS4wNQpMCTEJSW50ZW5zaXR5CTAuNzgKTAkxCVJlcGxhY2VEZXRhaWxTdHJlbmd0aAkxLjUwCkwJMQlBdXRvRXhwb3N1cmVUcmltCTUuMDAKTAkxCUF1dG9FeHBvc3VyZUhpZ2hsaWdodFByb3RlY3Rpb24JMApMCTEJRW52aXJvbm1lbnREZXRhaWwJMC44MApMCTEJTmV0d29yawlDQ19TTUFMTF9GUDhfT1BUSU1JWkVECkwJMQlTdHlsZQkwCkwJMQlTcGF0aWFsQ29tcHJlc3Npb24JMQpMCTEJU3BhdGlhbFdvcmtYCTg1LjEKTAkxCVNwYXRpYWxXb3JrWQk4NS4xCkwJMQlUcmFuc2ZlcgkxCkwJMQlGYXN0RXh0cmFwb2xhdGlvbkZpbmUJMApMCTEJQ29sb3VyU3RyZW5ndGgJMC45NQpMCTIJRW5hYmxlZAkxCkwJMglQcm9jZXNzaW5nCXdpbHNqbzIKTAkyCU5ldHdvcmsJQ0NfU01BTExfRlA4X09QVElNSVpFRApMCTIJUGxhY2VtZW50CWJlZm9yZQpMCTIJV29ya2luZ1NjYWxlCTAuNzUKTAkyCVN0eWxlCTIKTAkyCUludGVuc2l0eQkwLjkxCkwJMglMb2NhbFN0cnVjdHVyZQkxLjAwCkwJMglMb2NhbFRvbmUJMC4zMApMCTIJQXV0b01hc2sJMApMCTIJU2tpblByb3RlY3Rpb24JMQpMCTIJUGFzc2VzTW9kZQlmYXN0CkwJMglGYXN0TWV0aG9kCTEKTAkyCUZhc3RFeHRyYXBvbGF0aW9uUGFzc2VzCTMuMjYKTAkyCVNraW5EZXRhaWwJMC44MApMCTIJU2tpbkNvbG91cgkwLjYw;852C",
+      "createdAt": "2026-12-16T14:08:41Z",
+      "hardware": {
+        "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+        "gpu": "AMD Radeon(TM) Graphics / AMD Radeon RX 9070 XT",
+        "memoryGb": 24
+      },
+      "tags": [
+        "cool",
+        "hdr",
+        "performance"
+      ],
+      "launcherVersion": "2.3.3",
+      "versions": {
+        "launcher": "2.3.3",
+        "dlssnr": "0.1.1sp5",
+        "cameraFilters": "4.0.0"
+      },
+      "useCount": 0,
+      "source": "inbox",
+      "relayId": "da32de60-a428-52ed-99cd-f38de821a7fd"
+    },
     {
       "id": "1",
       "kind": "dlssnr-mz5",
